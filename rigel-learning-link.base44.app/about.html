@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en">
+<!-- Mirrored from https://rigel-learning-link.base44.app/about by HTTrack Website Copier/3.x [XR&CO], Thu, 10 Dec 2026 17:22:02 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><script>(function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();</script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link data-precedence="default" href="assets/index-ZDPvJkkv.css" rel="stylesheet"/><title>About Us — Rigel School System</title><meta content="Rigel School System" property="og:title"/><meta content="Inspiring Minds. Building Futures." property="og:description"/><meta content="website" property="og:type"/><meta content="Rigel School System is a co-educational school in Pakistan for Playgroup to O Level and Matriculation. Read our story, vision, mission, values and commitment to excellence." name="description"/><link href="assets/index-CwfmoexD.js" rel="modulepreload"/><link href="assets/jsx-runtime-CfvMB_o5.js" rel="modulepreload"/><link href="assets/link-C7l7SdIY.js" rel="modulepreload"/><link href="assets/invariant-DEEwAagU.js" rel="modulepreload"/><link href="assets/matchContext-Ciq1jHQ7.js" rel="modulepreload"/><link href="assets/base44Client-DVLHzZIP.js" rel="modulepreload"/><link href="assets/utils-DMYojYHR.js" rel="modulepreload"/><link href="assets/_site-MrnmeVID.js" rel="modulepreload"/><link href="assets/phone-BDkWYJM3.js" rel="modulepreload"/><link href="assets/mail-DHUSauWG.js" rel="modulepreload"/><link href="assets/message-circle-DKX2dZLb.js" rel="modulepreload"/><link href="assets/x-BuOawXmQ.js" rel="modulepreload"/><link href="assets/content-B0nQMoG7.js" rel="modulepreload"/><link href="assets/Star-CcqVKoEb.js" rel="modulepreload"/><link href="assets/about-CGCSpbW_.js" rel="modulepreload"/><link href="assets/PageHero-BKh6XUhV.js" rel="modulepreload"/><link href="assets/SectionHeading-bG2IphPr.js" rel="modulepreload"/><link href="assets/Reveal-jt57ZED1.js" rel="modulepreload"/><link href="../media.base44.com/images/public/6b1ab292660b555c5703de00/c2ad95e14b24d287c8de15478c698bbe_logo.jpg/v1/fit/w_180%2ch_180/c2ad95e14b24d287c8de15478c698bbe_logo.jpg" rel="icon"/><script>
+(function () {
+  var CLOSED_KEY = 'b44_demo_banner_closed';
+  var token = null;
+  try {
+    // The first load still carries the token in the URL: the SDK stores it after this runs.
+    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');
+  } catch (e) {}
+  var claims = null;
+  try {
+    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));
+  } catch (e) {}
+  if (!claims || claims.synthetic_origin !== 'demo' || !(claims.exp * 1000 > Date.now())) return;
+  try { if (sessionStorage.getItem(CLOSED_KEY)) return; } catch (e) {}
+
+  var show = function () {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.setAttribute('data-testid', 'b44-demo-banner');
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:2147483647;'
+      + 'display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#18181b;color:#fafafa;'
+      + 'font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    var text = document.createElement('span');
+    text.style.flex = '1';
+    text.textContent = "This is a demo. File uploads, generating text or images, and payments work once you use the template.";
+    var cta = document.createElement('a');
+    cta.href = "https://app.base44.com/remix-app/6b1ab292660b555c5703de00";
+    cta.target = '_top';
+    cta.setAttribute('data-testid', 'b44-demo-banner-use-template');
+    cta.textContent = "Use template";
+    cta.style.cssText = 'flex:none;padding:6px 12px;border-radius:8px;background:#fafafa;color:#18181b;font-weight:600;text-decoration:none;white-space:nowrap';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '\u00d7';
+    close.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 4px';
+    var dismiss = function () {
+      bar.remove();
+      observer.disconnect();
+      window.removeEventListener('resize', place);
+      try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (e) {}
+    };
+    close.onclick = dismiss;
+    bar.appendChild(text);
+    bar.appendChild(cta);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    // The "Edit with Base44" badge sits in the same corner on narrow screens: stand above it while it shows.
+    var place = function () {
+      var badge = document.getElementById('base44-edit-badge');
+      var b = badge && badge.getBoundingClientRect();
+      var r = bar.getBoundingClientRect();
+      var overlaps = b && b.height && b.left < r.right && b.right > r.left;
+      bar.style.bottom = (overlaps ? Math.max(16, window.innerHeight - b.top + 8) : 16) + 'px';
+    };
+    place();
+    var observer = new MutationObserver(place);
+    observer.observe(document.body, { childList: true });
+    window.addEventListener('resize', place);
+    // On a phone it covers the app's own bottom controls (a nav bar, an add button): show it once, then step aside.
+    if (window.innerWidth <= 640) setTimeout(dismiss, 10000);
+  };
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
+</script><script async="true" data-app-id="6b1ab292660b555c5703de00" data-platform-url="https://app.base44.com/" src="static/js/badge.js"></script><meta content="on" name="base44-analytics"/><script id="b44-consent-listener">(function () {
+  if (window.__b44Consent) return;
+  var state = {};
+  var listeners = [];
+  function notify(listener) {
+    try {
+      (state[listener.category] === "granted" ? listener.grant : listener.revoke)();
+    } catch (e) {}
+  }
+  function read(entry) {
+    if (!entry || entry[0] !== "consent" || entry[1] !== "update" || !entry[2]) return;
+    for (var category in entry[2]) {
+      state[category] = entry[2][category];
+      for (var i = 0; i < listeners.length; i++) {
+        if (listeners[i].category === category) notify(listeners[i]);
+      }
+    }
+  }
+  var dataLayer = (window.dataLayer = window.dataLayer || []);
+  // The banner may have restored the visitor's saved choice before this script ran.
+  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);
+  var push = dataLayer.push;
+  dataLayer.push = function () {
+    var result = push.apply(dataLayer, arguments);
+    for (var j = 0; j < arguments.length; j++) read(arguments[j]);
+    return result;
+  };
+  window.__b44Consent = {
+    on: function (category, grant, revoke) {
+      var listener = { category: category, grant: grant, revoke: revoke };
+      listeners.push(listener);
+      if (category in state) notify(listener);
+    },
+  };
+})();
+</script><meta content="on" data-source="default" name="base44-visitor-tracking"/><script id="b44-visitor-tracking">(function () {
+  try {
+    if (window.top !== window) return;
+    var CONSENT_CATEGORY = "analytics_storage";
+    var attributes = "; Path=/; Secure; SameSite=Lax";
+    var keep = "; Max-Age=2592000" + attributes;
+    // Read now: the app's router may drop ?ref= before the visitor consents.
+    var referrerId = new URLSearchParams(window.location.search).get("ref");
+    var referrerOrigin = document.referrer && new URL(document.referrer).origin;
+    function write() {
+      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {
+        document.cookie = "base44_referrer_id=" + referrerId + keep;
+      }
+      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.
+      var hasOrigin = /(?:^|;\s*)base44_referrer_origin=/.test(document.cookie);
+      if (!hasOrigin && /^https?:\/\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {
+        document.cookie = "base44_referrer_origin=" + referrerOrigin + keep;
+      }
+    }
+    function clear() {
+      document.cookie = "base44_referrer_id=; Max-Age=0" + attributes;
+      document.cookie = "base44_referrer_origin=; Max-Age=0" + attributes;
+    }
+    var meta = document.querySelector('meta[name="base44-visitor-tracking"]');
+    var signal = navigator.globalPrivacyControl;
+    // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.
+    var optOut = meta && meta.getAttribute("data-source") === "default" && signal;
+    if (meta && meta.getAttribute("data-privacy-signals") === "honor") {
+      optOut = signal || navigator.doNotTrack === "1";
+    }
+    if (optOut) {
+      clear();
+    } else if (meta && meta.content === "consent") {
+      window.__b44Consent.on(CONSENT_CATEGORY, write, clear);
+    } else {
+      write();
+    }
+  } catch (e) {}
+})();
+</script></head><body data-react-root="true"><!--$--><div class="flex min-h-screen flex-col bg-background"><header class="sticky top-0 z-50 bg-white"><div class="hidden bg-secondary text-white/70 md:block"><div class="container-x flex h-9 items-center justify-between text-[11px]"><div class="flex items-center gap-6"><a href="tel:+923001234567" class="transition-colors hover:text-accent">+92 300 123 4567</a><a href="mailto:admissions@rigelschool.edu.pk" class="hidden transition-colors hover:text-accent sm:inline">admissions@rigelschool.edu.pk</a></div><p class="uppercase tracking-[0.18em] text-accent">Admissions open for 2026–27</p></div></div><div class="border-b border-border bg-white/95 backdrop-blur"><div class="container-x flex h-[74px] items-center justify-between gap-6"><a class="shrink-0" aria-label="Rigel School System home" href="index.html"><img src="../media.base44.com/images/public/user_6b1ab0aba382bb9923e00b0c/98ecd777063f75801af15a0185dab9be_WhatsAppImage2026-12-01at45738PM.jpeg" alt="Rigel School System logo" class="h-12 w-[168px]" loading="lazy" decoding="async" style="object-fit:contain"/></a><nav class="hidden items-center gap-6 lg:flex" aria-label="Main navigation"><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-secondary/80" href="index.html">Home<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-0"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-primary active" href="about.html" data-status="active" aria-current="page">About Us<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-full"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-secondary/80" href="academics.html">Academics<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-0"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-secondary/80" href="admissions.html">Admissions<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-0"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-secondary/80" href="campus-life.html">Campus Life<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-0"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-secondary/80" href="news.html">News &amp; Events<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-0"></span></a><a class="relative py-2 text-[13px] font-medium transition-colors hover:text-primary text-secondary/80" href="contact.html">Contact Us<span class="absolute -bottom-0.5 left-0 h-[2px] bg-accent transition-all duration-300 w-0"></span></a></nav><div class="flex items-center gap-2"><a class="hidden bg-secondary px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-primary sm:block" href="admissions.html">Apply Now</a><button type="button" aria-label="Open menu" class="p-2 text-secondary lg:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-6 w-6"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></div></div></header><main class="flex-1"><section class="relative isolate overflow-hidden bg-secondary text-white"><img src="../media.base44.com/images/public/6b1ab292660b555c5703de00/d0bafa9ee4d20e9c4c86d8a176461ac8_generated_4fcc8b24.png" alt="" class="absolute inset-0 h-full w-full opacity-30" loading="lazy" decoding="async" style="object-fit:cover"/><div class="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/95 to-secondary/70"></div><div class="starfield absolute inset-0 opacity-50" aria-hidden="true"></div><div class="container-x relative py-16 md:py-24"><nav class="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-white/45" aria-label="Breadcrumb"><a class="transition-colors hover:text-accent" href="index.html">Home</a><span>/</span><span class="text-accent">Our story, our purpose, our promise.</span></nav><div class="mt-8 max-w-3xl"><div class="eyebrow flex items-center gap-2.5 text-accent"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg>About us</div><h1 class="mt-4 text-4xl font-medium leading-[1.06] sm:text-5xl lg:text-6xl">Our story, our purpose, our promise.</h1><p class="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/70">Rigel School System is a co-educational school for children from Playgroup to O Level and Matriculation, built on the belief that academic excellence and good character belong together.</p></div></div></section><section class="bg-white py-20 md:py-28"><div class="container-x grid items-start gap-12 lg:grid-cols-2 lg:gap-20"><div><div class="max-w-2xl "><div class="eyebrow flex items-center gap-2.5 text-primary text-primary"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg><span>Our story</span></div><h2 class="mt-5 text-3xl font-medium leading-[1.15] sm:text-4xl lg:text-[2.75rem] text-secondary">Named after a star, built around children.</h2><p class="mt-5 text-[15px] leading-relaxed text-muted-foreground">Rigel is one of the brightest stars in the night sky. The name speaks of excellence, ambition and a bright future, and it sets the standard we hold ourselves to.</p></div><div class="mt-8 space-y-5 text-[15px] leading-relaxed text-muted-foreground"><p>Rigel School System was founded by educators and families who wanted a school in Pakistan where children are known as individuals, where the curriculum is taken seriously, and where character is given the same attention as marks.</p><p>Today the school teaches students from Playgroup through to Matriculation and O Level. Our classrooms are calm and well equipped, our teachers are subject specialists, and our families are partners in every child&#x27;s progress.</p><p>Boys and girls learn side by side in a community that is warm, disciplined and deliberately forward-looking, preparing students for higher study and for life beyond it.</p></div></div><div><div class="aspect-[4/3] overflow-hidden"><img src="../media.base44.com/images/public/6b1ab292660b555c5703de00/775c4a7e7e2bc99a71f7c3930093a787_generated_f55048c5.png" alt="Teacher and students at work in a Rigel classroom" class="h-full w-full object-cover" loading="lazy" decoding="async" style="object-fit:cover"/></div><div class="mt-4 grid grid-cols-2 gap-px bg-border"><div class="bg-white p-6"><p class="eyebrow text-primary">Levels</p><p class="mt-2 text-sm text-secondary">Playgroup to O Level &amp; Matriculation</p></div><div class="bg-white p-6"><p class="eyebrow text-primary">Community</p><p class="mt-2 text-sm text-secondary">Boys and girls learning together</p></div></div></div></div></section><section class="bg-secondary py-20 text-white md:py-24"><div class="container-x grid gap-[1px] bg-white/10 md:grid-cols-2"><div class="bg-secondary p-8 md:p-12"><p class="eyebrow flex items-center gap-2.5 text-accent"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg> Our vision</p><p class="mt-6 text-xl font-light leading-relaxed text-white/90">To inspire a generation of confident, innovative and responsible individuals who contribute positively to society.</p></div><div class="bg-secondary p-8 md:p-12"><p class="eyebrow flex items-center gap-2.5 text-accent"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg> Our mission</p><p class="mt-6 text-[15px] leading-relaxed text-white/75">To provide inclusive, high-quality education that nurtures intellectual curiosity, develops essential life skills and empowers every learner to achieve their full potential.</p></div></div></section><section class="bg-muted/60 py-20 md:py-28"><div class="container-x"><div class="max-w-2xl"><p class="eyebrow text-primary">Educational philosophy</p><h2 class="mt-5 text-3xl font-medium text-secondary sm:text-4xl">How we think children learn best.</h2><p class="mt-5 text-[15px] leading-relaxed text-muted-foreground">Our practice rests on three convictions that shape planning, teaching and the way we talk to students.</p></div><div class="mt-12 grid gap-8 md:grid-cols-3"><div class="" style="opacity:0;transform:translateY(18px)"><div class="border-t-2 border-accent pt-6"><p class="font-display text-xs tracking-[0.2em] text-muted-foreground">0<!-- -->1</p><h3 class="mt-4 text-lg font-medium text-secondary">The child at the centre</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Class sizes are kept purposeful and teachers track each learner closely, so support and challenge arrive at the right moment.</p></div></div><div class="" style="opacity:0;transform:translateY(18px)"><div class="border-t-2 border-accent pt-6"><p class="font-display text-xs tracking-[0.2em] text-muted-foreground">0<!-- -->2</p><h3 class="mt-4 text-lg font-medium text-secondary">High expectations, held warmly</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">We set demanding standards and give students the structure, feedback and encouragement to meet them.</p></div></div><div class="" style="opacity:0;transform:translateY(18px)"><div class="border-t-2 border-accent pt-6"><p class="font-display text-xs tracking-[0.2em] text-muted-foreground">0<!-- -->3</p><h3 class="mt-4 text-lg font-medium text-secondary">Learning by doing</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Practical work, projects, discussion and field experiences turn abstract ideas into something students can use.</p></div></div></div></div></section><section class="bg-white py-20 md:py-28"><div class="container-x"><div class="mx-auto max-w-3xl text-center "><div class="eyebrow flex items-center gap-2.5 text-primary text-primary"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg><span>Core values</span></div><h2 class="mt-5 text-3xl font-medium leading-[1.15] sm:text-4xl lg:text-[2.75rem] text-secondary">What we expect of ourselves and our students.</h2></div><div class="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3"><div class="bg-white p-7"><h3 class="text-base font-medium text-secondary">Excellence</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">High expectations held with warmth, and steady effort rewarded.</p></div><div class="bg-white p-7"><h3 class="text-base font-medium text-secondary">Integrity</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Honesty and fairness practised daily, not only taught.</p></div><div class="bg-white p-7"><h3 class="text-base font-medium text-secondary">Respect</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">For self, for others and for the community we belong to.</p></div><div class="bg-white p-7"><h3 class="text-base font-medium text-secondary">Curiosity</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Questions welcomed, explored and carried into deeper study.</p></div><div class="bg-white p-7"><h3 class="text-base font-medium text-secondary">Responsibility</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">Children who learn to own their work, choices and progress.</p></div><div class="bg-white p-7"><h3 class="text-base font-medium text-secondary">Belonging</h3><p class="mt-3 text-sm leading-relaxed text-muted-foreground">A school where every family is known and every child is safe.</p></div></div></div></section><section class="bg-white pb-20 md:pb-28"><div class="container-x"><div class="max-w-2xl "><div class="eyebrow flex items-center gap-2.5 text-primary text-primary"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg><span>Leadership &amp; management</span></div><h2 class="mt-5 text-3xl font-medium leading-[1.15] sm:text-4xl lg:text-[2.75rem] text-secondary">The team accountable for your child&#x27;s school.</h2><p class="mt-5 text-[15px] leading-relaxed text-muted-foreground">Rigel is led by a principal supported by section heads and an administrative office. Named profiles, qualifications and photographs are published once confirmed by the school.</p></div><div class="mt-12 grid gap-6 md:grid-cols-3"><div class="border border-border p-8"><div class="flex h-12 w-12 items-center justify-center bg-muted"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg></div><h3 class="mt-6 text-base font-medium text-secondary">Principal</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Leadership profile and credentials to be published.</p></div><div class="border border-border p-8"><div class="flex h-12 w-12 items-center justify-center bg-muted"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg></div><h3 class="mt-6 text-base font-medium text-secondary">Head of Early Years</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Leadership profile and credentials to be published.</p></div><div class="border border-border p-8"><div class="flex h-12 w-12 items-center justify-center bg-muted"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg></div><h3 class="mt-6 text-base font-medium text-secondary">Head of Academics</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Leadership profile and credentials to be published.</p></div></div></div></section><section class="bg-secondary py-20 text-white md:py-24"><div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_auto]"><div><h2 class="text-3xl font-medium leading-tight sm:text-4xl">Our commitment to excellence</h2><p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/70">Excellence is not a slogan here. It is the routine: lessons planned together, work marked with care, parents kept informed and every child&#x27;s progress reviewed term by term.</p></div><a class="inline-block bg-accent px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:bg-white" href="admissions.html">Begin an application</a></div></section></main><footer class="relative overflow-hidden bg-secondary text-white"><div class="starfield pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div><div class="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4"><div><div class="inline-block bg-white p-3"><img src="../media.base44.com/images/public/user_6b1ab0aba382bb9923e00b0c/98ecd777063f75801af15a0185dab9be_WhatsAppImage2026-12-01at45738PM.jpeg" alt="Rigel School System logo" class="h-16 w-[200px]" loading="lazy" decoding="async" style="object-fit:contain"/></div><p class="mt-6 text-sm leading-relaxed text-white/60">Inspiring Minds. Building Futures. A nurturing, ambitious school for children from Playgroup to O Level and Matriculation.</p><p class="mt-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-accent"><svg viewBox="0 0 24 24" class="h-3 w-3" aria-hidden="true" focusable="false"><path d="M12 0.6l1.92 9.48L23.4 12l-9.48 1.92L12 23.4l-1.92-9.48L0.6 12l9.48-1.92L12 0.6z" fill="currentColor"></path></svg>Powered by NUST University</p></div><div><h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Quick Links</h3><ul class="mt-5 space-y-3 text-sm"><li><a class="text-white/75 transition-colors hover:text-accent" href="index.html">Home</a></li><li><a class="text-white/75 transition-colors hover:text-accent active" href="about.html" data-status="active" aria-current="page">About Us</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="academics.html">Academics</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="admissions.html">Admissions</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="campus-life.html">Campus Life</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="news.html">News &amp; Events</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="contact.html">Contact Us</a></li><li><a class="text-white/40 transition-colors hover:text-accent" href="admin.html">Staff Login</a></li></ul></div><div><h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Academics</h3><ul class="mt-5 space-y-3 text-sm"><li><a class="text-white/75 transition-colors hover:text-accent" href="academics.html">Early Years</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="academics.html">Primary School</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="academics.html">Middle School</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="academics.html">Matriculation</a></li><li><a class="text-white/75 transition-colors hover:text-accent" href="academics.html">O Level</a></li></ul></div><div><h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Visit &amp; Contact</h3><ul class="mt-5 space-y-4 text-sm text-white/75"><li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin mt-0.5 h-4 w-4 shrink-0 text-accent"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Main Campus, Street 12, Sector D, Lahore, Punjab, Pakistan</span></li><li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone mt-0.5 h-4 w-4 shrink-0 text-accent"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+923001234567" class="hover:text-accent">+92 300 123 4567</a></li><li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail mt-0.5 h-4 w-4 shrink-0 text-accent"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><a href="mailto:admissions@rigelschool.edu.pk" class="hover:text-accent">admissions@rigelschool.edu.pk</a></li><li class="flex gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock mt-0.5 h-4 w-4 shrink-0 text-accent"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Monday to Friday · 8:00 am – 2:30 pm</span></li></ul><a href="https://wa.me/923001234567" target="_blank" rel="noreferrer" class="mt-6 inline-flex items-center gap-2 border border-white/25 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-accent hover:text-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle h-4 w-4"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg> WhatsApp enquiry</a></div></div><div class="relative border-t border-white/10"><div class="container-x flex flex-col items-center justify-between gap-3 py-6 text-[11px] text-white/45 sm:flex-row"><p>© 2026 Rigel School System. All rights reserved.</p><p class="uppercase tracking-[0.18em]">Learn · Grow · Excel</p></div></div></footer><a href="https://wa.me/923001234567?text=Hello%20Rigel%20School%20System%2C%20I%20would%20like%20to%20enquire%20about%20admissions." target="_blank" rel="noreferrer" aria-label="Enquire on WhatsApp" class="group fixed bottom-5 right-5 z-40 flex items-center gap-3 bg-accent px-4 py-3.5 text-secondary shadow-lg transition-colors hover:bg-secondary hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle h-5 w-5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><span class="hidden text-[11px] font-semibold uppercase tracking-[0.14em] sm:inline">WhatsApp</span></a></div><!--/$--><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><script type="module">
+if (window.self === window.top) {
+  let lastPath = "";
+  // The visitor's analytics_storage choice from window.__b44Consent; null until one is known.
+  let consentGranted = null;
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  // Same rules as @base44/sdk analytics. Read on every send: the server sets the meta.
+  function analyticsMode() {
+    const meta = document.querySelector('meta[name="base44-analytics"]');
+    return meta ? meta.getAttribute("content") : null;
+  }
+  function deniedBefore() {
+    try {
+      return window.localStorage.getItem("base44_analytics_denied") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+  function mayTrack() {
+    const mode = analyticsMode();
+    if (mode === "off") return false;
+    if (mode === "consent") return consentGranted === true;
+    if (mode === "on") return consentGranted === null ? !deniedBefore() : consentGranted;
+    return true;
+  }
+  function trackPageView() {
+    if (!mayTrack()) return;
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "6b1ab292660b555c5703de00";
+    if (!appId) return;
+    fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  // A module script runs after the head's classic scripts, so the listener exists by now.
+  // Without it, "consent" never sends and "on" relies on the saved Decline only.
+  try {
+    if (window.__b44Consent) {
+      window.__b44Consent.on(
+        "analytics_storage",
+        function () {
+          consentGranted = true;
+          trackPageView();
+        },
+        function () {
+          consentGranted = false;
+          // A later grant sends the page the visitor is on, even one they saw before.
+          lastPath = "";
+        }
+      );
+    }
+  } catch (e) {}
+  trackPageView();
+}
+</script><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-CwfmoexD.js","assets/jsx-runtime-CfvMB_o5.js","assets/link-C7l7SdIY.js","assets/invariant-DEEwAagU.js","assets/matchContext-Ciq1jHQ7.js","assets/base44Client-DVLHzZIP.js","/assets/utils-DMYojYHR.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-CwfmoexD.js"}}]},"/_site":$R[8]={preloads:$R[9]=["/assets/_site-MrnmeVID.js","assets/phone-BDkWYJM3.js","assets/mail-DHUSauWG.js","assets/message-circle-DKX2dZLb.js","assets/x-BuOawXmQ.js","assets/content-B0nQMoG7.js","/assets/Star-CcqVKoEb.js"]},"/_site/about":$R[10]={preloads:$R[11]=["/assets/about-CGCSpbW_.js","assets/PageHero-BKh6XUhV.js","assets/SectionHeading-bG2IphPr.js","/assets/Reveal-jt57ZED1.js"]}}},matches:$R[12]=[$R[13]={i:"__root__ ",u:1796923294127,s:"success",ssr:!0},$R[14]={i:" _site ",u:1796923294127,s:"success",ssr:!0},$R[15]={i:" _site about about",u:1796923294127,s:"success",ssr:!0}],dehydratedData:$R[16]={query:$R[17]={stream:$R[18]=($R[19]=(stream) => new ReadableStream({ start(controller) {
+	stream.on({
+		next(value) {
+			try {
+				controller.enqueue(value);
+			} catch (_error) {}
+		},
+		throw(value) {
+			controller.error(value);
+		},
+		return() {
+			try {
+				controller.close();
+			} catch (_error) {}
+		}
+	});
+} }))($R[20]=($R[21]=() => {
+	const buffer = [];
+	const listeners = [];
+	let alive = true;
+	let success = false;
+	let count = 0;
+	const internal = {
+		flush(value, mode, x) {
+			for (x = 0; x < count; x++) {
+				const listener = listeners[x];
+				if (listener) listener[mode](value);
+			}
+		},
+		up(listener, x, z, current) {
+			for (x = 0, z = buffer.length; x < z; x++) {
+				current = buffer[x];
+				if (!alive && x === z - 1) listener[success ? "return" : "throw"](current);
+				else listener.next(current);
+			}
+		},
+		on(listener, temp = 0) {
+			let subscribed = alive;
+			if (alive) {
+				for (temp = 0; temp < count; temp++) if (!listeners[temp]) break;
+				if (temp === count) count++;
+				listeners[temp] = listener;
+			}
+			internal.up(listener);
+			return () => {
+				if (alive && subscribed) {
+					subscribed = false;
+					listeners[temp] = void 0;
+					while (count > 0 && !listeners[count - 1]) count--;
+					listeners.length = count;
+				}
+			};
+		}
+	};
+	return {
+		__SEROVAL_STREAM__: true,
+		on(listener) {
+			return internal.on(listener);
+		},
+		next(value) {
+			if (alive) {
+				buffer.push(value);
+				internal.flush(value, "next");
+			}
+		},
+		throw(value) {
+			if (alive) {
+				buffer.push(value);
+				internal.flush(value, "throw");
+				alive = false;
+				success = false;
+				listeners.length = 0;
+			}
+		},
+		return(value) {
+			if (alive) {
+				buffer.push(value);
+				internal.flush(value, "return");
+				alive = false;
+				success = true;
+				listeners.length = 0;
+			}
+		}
+	};
+})())}}})($R["tsr"]);{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="assets/index-CwfmoexD.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script><script>($R=>$R[20].return(void 0))($R["tsr"]);$_TSR.e();document.currentScript.remove()</script></body>
+<!-- Mirrored from https://rigel-learning-link.base44.app/about by HTTrack Website Copier/3.x [XR&CO], Thu, 10 Dec 2026 17:22:02 GMT -->
+</html>

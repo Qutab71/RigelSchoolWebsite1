@@ -1,0 +1,1 @@
+import{i as e}from"index-CwfmoexD.js";var t=e;export{t as errorComponent};

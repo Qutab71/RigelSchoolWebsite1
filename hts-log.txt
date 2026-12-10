@@ -1,0 +1,20 @@
+HTTrack3.52-0 launched on Thu, 10 Dec 2026 22:21:18 at http://rigel-learning-link.base44.app/ +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2%f#f -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l "en, *" http://rigel-learning-link.base44.app/ -O1 "C:\My Web Sites\RigelSchoolVersion2" +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+22:21:19	Warning: 	Moved Permanently for rigel-learning-link.base44.app/robots.txt
+22:21:19	Warning: 	Warning moved treated for rigel-learning-link.base44.app/robots.txt (real one is https://rigel-learning-link.base44.app/robots.txt)
+22:21:19	Warning: 	Moved Permanently for rigel-learning-link.base44.app/
+22:21:19	Warning: 	Redirect to a same-file alias, fetching real content: rigel-learning-link.base44.app/ -> https://rigel-learning-link.base44.app/
+22:21:19	Warning: 	Warning moved treated for rigel-learning-link.base44.app/ (real one is https://rigel-learning-link.base44.app/)
+22:22:05	Error: 	"Not Found" (404) at link https://rigel-learning-link.base44.app/assets/partysocket/event-target-polyfill (from https://rigel-learning-link.base44.app/assets/base44Client-DVLHzZIP.js)
+22:22:05	Error: 	"Not Found" (404) at link https://rigel-learning-link.base44.app/badge-assets/dazzed-semibold-YFEF7RB5.woff2 (from https://rigel-learning-link.base44.app/static/js/badge.js)
+22:22:05	Error: 	"Not Found" (404) at link https://rigel-learning-link.base44.app/badge-assets/wix-madefor-text-latin-YKSJJ765.woff2 (from https://rigel-learning-link.base44.app/static/js/badge.js)
+22:22:05	Error: 	"Not Found" (404) at link https://rigel-learning-link.base44.app/static/js/ (from https://rigel-learning-link.base44.app/static/js/badge.js)
+
+HTTrack Website Copier/3.52-0 mirror complete in 47 seconds : 78 links scanned, 70 files written (21040310 bytes overall) [20151235 bytes received at 428749 bytes/sec], 1398915 bytes transferred using HTTP compression in 59 files, ratio 31%, 7.0 requests per connection
+(4 errors, 5 warnings, 0 messages)
